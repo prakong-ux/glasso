@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Admin</title>
+  <link rel="stylesheet" href="color.css">
+</head>
+
+<body>
+  <nav>
+    <div class="logo" style="font-weight: 800; font-size: 24px;">GLASSO.</div>
+    <div class="nav-right">
+      <a href="admin-products.html" class="btn-logout-animate" style="margin-right: 10px; background: #3498db;"><i
+          class="fas fa-box-open"></i> จัดการสินค้า</a>
+      <a href="shop.html" class="btn-logout-animate"><i class="fas fa-sign-out-alt"></i>กลับหน้าร้านค้า</a>
+  </nav>
+  <div class="admin-container">
+    <h1>จัดการคำสั่งซื้อ</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>ลูกค้า</th>
+          <th>ยอดรวม</th>
+          <th>สถานะ</th>
+          <th>จัดการ</th>
+          <th>ดูข้อมูล</th>
+        </tr>
+      </thead>
+      <tbody id="orderList"></tbody>
+    </table>
+  </div>
+  <script>
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+    if (!user || user.role !== "admin") {
+      alert("เฉพาะแอดมินเท่านั้น");
+      location.href = "index.html";
+    }
+    function loadOrders() {
+      const orders = JSON.parse(localStorage.getItem("allOrders")) || [];
+      const list = document.getElementById("orderList");
+
+      list.innerHTML = orders.map((o, i) => `
+    <tr>
+      <td>${o.orderId}</td>
+      <td>${o.customer}</td>
+      <td>฿${o.total.toLocaleString()}</td>
+      <td>
+        <span class="${getStatusClass(o.status)}">${o.status}</span>
+      </td>
+      <td>
+        ${o.status === "รอตรวจสอบ"
+          ? `<button class="btn-approve" onclick="approveOrder(${i})">อนุมัติ</button>`
+          : "✔ อนุมัติแล้ว"}
+      </td>
+      <td>
+        <button onclick="viewSlip(${i})">ดูสลิป</button>
+        <button class="btn-danger" onclick="reject(${i})">ปฏิเสธ</button>
+      </td>
+    </tr>
+  `).join("");
+    }
+
+    function approve(index) {
+      let orders = JSON.parse(localStorage.getItem("allOrders")) || [];
+      orders[index].status = "อนุมัติแล้ว";
+      localStorage.setItem("allOrders", JSON.stringify(orders));
+      loadOrders();
+    }
+    function viewOrder(index) {
+      const orders = JSON.parse(localStorage.getItem("allOrders"));
+      const o = orders[index];
+
+      let items = o.items.map(i =>
+        `- ${i.name} x ${i.qty} = ฿${i.price * i.qty}`
+      ).join("\n");
+
+      alert(
+        `คำสั่งซื้อ: ${o.orderId}\n\n` +
+        `ลูกค้า: ${o.customer}\n` +
+        `ที่อยู่: ${o.address}\n\n` +
+        `รายการสินค้า:\n${items}\n\n` +
+        `รวมทั้งหมด: ฿${o.total}`
+      );
+
+    }
+    function getStatusClass(status) {
+      if (status.includes("รอ")) return "status-wait";
+      if (status.includes("อนุมัติ")) return "status-success";
+      return "status-danger";
+    }
+
+    function viewSlip(index) {
+      const orders = JSON.parse(localStorage.getItem("allOrders"));
+      const slip = orders[index].slip;
+
+      const w = window.open();
+      w.document.write(`<img src="${slip}" style="max-width:100%">`);
+    }
+    function reject(index) {
+      if (!confirm("ยืนยันปฏิเสธคำสั่งซื้อนี้?")) return;
+
+      let orders = JSON.parse(localStorage.getItem("allOrders"));
+      orders[index].status = "ถูกปฏิเสธ";
+      localStorage.setItem("allOrders", JSON.stringify(orders));
+      loadOrders();
+    }
+    function updateStatus(index, status) {
+      let orders = JSON.parse(localStorage.getItem("allOrders"));
+      orders[index].status = status;
+      localStorage.setItem("allOrders", JSON.stringify(orders));
+      loadOrders();
+    }
+    function approveOrder(index) {
+      let orders = JSON.parse(localStorage.getItem("allOrders")) || [];
+
+      orders[index].status = "อนุมัติแล้ว";
+
+      localStorage.setItem("allOrders", JSON.stringify(orders));
+      loadOrders();
+    }
+
+    loadOrders();
+  </script>
+</body>
+
+</html>

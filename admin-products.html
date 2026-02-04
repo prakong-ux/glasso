@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Products - Glasso Admin</title>
+    <link rel="stylesheet" href="color.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #333;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #555;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        .product-img-thumb {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 500px;
+            max-width: 90%;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <div class="sidebar">
+            <h2>GLASSO Admin</h2>
+            <a href="admin.html"><i class="fas fa-shopping-bag"></i> จัดการคำสั่งซื้อ</a>
+            <a href="admin-products.html" class="active"><i class="fas fa-boxes"></i> จัดการสินค้า</a>
+            <a href="shop.html"><i class="fas fa-store"></i> กลับหน้าร้านค้า</a>
+        </div>
+
+        <div class="main-content">
+            <div class="header-actions">
+                <h1>จัดการสินค้า</h1>
+                <button class="btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> เพิ่มสินค้าใหม่</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>รูปภาพ</th>
+                        <th>ชื่อสินค้า</th>
+                        <th>ราคา</th>
+                        <th>หมวดหมู่</th>
+                        <th>จัดการ</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <!-- Data will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">เพิ่มสินค้า</h2>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+
+                <div class="form-group">
+                    <label>ชื่อสินค้า</label>
+                    <input type="text" id="pName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ราคา</label>
+                    <input type="number" id="pPrice" required>
+                </div>
+
+                <div class="form-group">
+                    <label>หมวดหมู่</label>
+                    <select id="pCat">
+                        <option value="mug">Mug</option>
+                        <option value="wine">Wine Glass</option>
+                        <option value="tumbler">Tumbler</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ลิงก์รูปภาพ</label>
+                    <input type="text" id="pImg" placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div class="form-group">
+                    <label>รายละเอียด</label>
+                    <textarea id="pDesc" rows="3"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" onclick="closeModal()">ยกเลิก</button>
+                    <button type="submit" class="btn-primary">บันทึก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-products.js"></script>
+</body>
+
+</html>

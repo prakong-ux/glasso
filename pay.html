@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ชำระเงิน</title>
+  <link rel="stylesheet" href="color.css">
+</head>
+<body>
+
+<nav>
+  <span>ชำระเงิน</span>
+  <a href="shop.html" class="btn-logout-animate"><i class="fas fa-sign-out-alt"></i>← กลับตะกร้า (<span id="cart-count">0</span>)</a>
+</nav>
+<div class="pay-container">
+    <h2 style="text-align:center; margin-bottom:20px;">ชำระเงิน</h2>
+    
+    <div class="qr-box">
+        <p style="font-weight:bold; margin-bottom:10px;">สแกนเพื่อชำระเงิน (PromptPay)</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Rickrolling_QR_code.png" class="qr-img" alt="QR Code">
+        <p>ชื่อบัญชี: <b>GLASSO SHOP</b></p>
+    </div>
+
+    <form id="payForm">
+        <label>ข้อมูลผู้รับสินค้า</label>
+        <input type="text" id="fullname" placeholder="ชื่อ-นามสกุล" required>
+        <input type="tel" id="phone" placeholder="เบอร์โทรศัพท์" required>
+        <textarea id="address" rows="3" placeholder="ที่อยู่จัดส่งโดยละเอียด" required></textarea>
+        
+        <label style="display:block; margin-bottom:10px;">แนบสลิปการโอนเงิน</label>
+        <input type="file" id="slip" accept="image/*" required style="border:none; padding:0;">
+        
+        <button type="submit" class="btn-confirm-pay">ยืนยันการชำระเงิน ฿<span id="display-total">0</span></button>
+    </form>
+</div>
+
+<script src="jr.js"></script>
+<script>
+    // แสดงยอดเงินที่จะต้องจ่ายในปุ่ม
+    const cart = JSON.parse(localStorage.getItem('glassoCart')) || [];
+    const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+    document.getElementById('display-total').innerText = total.toLocaleString();
+</script>
+
+<script src="jr.js"></script>
+</body>
+</html>

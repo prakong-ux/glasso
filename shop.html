@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>GLASSO | Shop & Categories</title>
+    <link rel="stylesheet" href="color.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="logo" style="font-weight: 800; font-size: 24px;">GLASSO.</div>
+        <div class="nav-right">
+           <a href="my-orders.html" class="btn-logout-animate"><span>&#9821;</a></span>
+            <input type="text" id="searchInput" class="search-bar" onkeyup="searchProduct()" placeholder="ค้นหาแก้วน้ำ...">
+            <div class="nav-right">
+    <a href="javascript:void(0)" onclick="toggleCart()" class="cart-trigger">
+        <i class="fas fa-shopping-cart"></i> ตะกร้า (<span id="cart-count">0</span>)
+    </a>
+</div>
+<div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+<div id="productDetailModal" class="modal-overlay">
+    <div class="modal-container">
+    </div>
+</div>
+<div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h2 style="font-size: 1.2rem; margin:0;">ตะกร้าสินค้าของคุณ</h2>
+        <button onclick="toggleCart()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+    </div>
+    <div id="cart-body" class="cart-body">
+        </div>
+    <div class="cart-footer">
+        <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:700;">
+            <span>ยอดรวมทั้งสิ้น:</span>
+            <span id="cart-total" style="color:var(--accent);">฿0</span>
+        </div>
+        <a href="pay.html" class="btn-checkout">ชำระเงินตอนนี้</a>
+    </div>
+</div>
+    </nav>
+    <div class="hero-banner">
+        <span style="font-weight: bold; letter-spacing: 2px;">NEW COLLECTION 2026</span>
+        <h1>PURE.<br>ELEGANT.<br>TIMELESS.</h1>
+    </div>
+
+    <div style="padding: 40px 5% 20px;">
+        <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 10px;">SHOP BY CATEGORIES</h2>
+        <p style="color: #666;">เลือกประเภทแก้วที่คุณต้องการ</p>
+    </div>
+
+    <div class="category-selection-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 0 5% 40px;">
+        <div class="cat-card" onclick="filterByCategory('all')" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500'); height: 150px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 10px; color: white; background-size: cover; background-position: center;">
+            <h3>ALL PRODUCTS</h3>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('mug')" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1517142089942-ba376ce32a2e?w=500'); height: 150px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 10px; color: white; background-size: cover; background-position: center;">
+            <h3>MUGS</h3>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('wine')" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500'); height: 150px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 10px; color: white; background-size: cover; background-position: center;">
+            <h3>WINE GLASS</h3>
+        </div>
+        <div class="cat-card" onclick="filterByCategory('tumbler')" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://luckyware.info/wp-content/uploads/2021/09/M1221.jpg'); height: 150px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 10px; color: white; background-size: cover; background-position: center;">
+            <h3>TUMBLERS</h3>
+        </div>
+    </div>
+
+    <hr style="margin: 0 5%; border: 0; border-top: 1px solid #eee;">
+
+    <div style="padding: 40px 5% 10px; display: flex; justify-content: space-between; align-items: center;">
+        <h2 id="current-cat-name" style="font-size: 28px; font-weight: 800;">สินค้าทั้งหมด</h2>
+    </div>
+
+    <div id="product-list" class="product-grid">
+        </div>
+
+<footer class="glasso-footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+         <a href="contact.html" class="btn-logout-animate">ติดต่อ</a>
+      <h2>GLASSO<span>.</span></h2>
+      <p>
+        ร้านจำหน่ายแก้วน้ำระดับพรีเมียม<br>
+        ดีไซน์เรียบหรู เพื่อทุกไลฟ์สไตล์
+      </p>
+    </div>
+    </div>
+    <div class="footer-col">
+      <h4>SHOP</h4>
+      <ul>
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">Tumblers</a></li>
+        <li><a href="#">Wine Glasses</a></li>
+        <li><a href="#">Mugs</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>SUPPORT</h4>
+      <ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="#">Shipping & Delivery</a></li>
+        <li><a href="#">Project Creators</a></li>
+        <li><a href="#">Returns</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>COMPANY</h4>
+      <ul>
+        <li><a href="#">About Glasso</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 GLASSO. All rights reserved.
+  </div>
+</footer>
+    <script src="jr.js"></script>
+</body>
+</html>

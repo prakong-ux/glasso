@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผู้จัดทำ | GLASSO</title>
+    <link rel="stylesheet" href="color.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .creator-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .creator-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .creator-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .creator-info h2 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .creator-info p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            padding: 20px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            background: white;
+        }
+
+        .contact-item i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .contact-item span {
+            display: block;
+            font-weight: 500;
+        }
+
+        .back-home {
+            margin-top: 40px;
+            display: inline-block;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo" style="font-weight: 800; font-size: 24px;">GLASSO.</div>
+    <div class="nav-right">
+        <a href="shop.html" class="btn-logout-animate"><i class="fas fa-shopping-bag"></i> กลับไปช้อปปิ้ง</a>
+    </div>
+</nav>
+
+<div class="creator-container">
+    <div class="creator-card">
+        <img src="received_2270744623330914.jpeg" alt="Creator Profile" class="creator-img">
+        
+        <div class="creator-info">
+            <h2>คณะผู้จัดทำ</h2>
+            <p>นาย ประคอง ปานไธสง</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>อีเมล</span>
+                <small>supeev35@gmail.com</small>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>เบอร์โทรศัพท์</span>
+                <small>00-xxx-xxxx</small>
+            </div>
+            <a href="#" class="contact-item">
+                <i class="fab fa-facebook"></i>
+                <span>Facebook</span>
+                <small>Get out</small>
+            </a>
+        </div>
+    </div>
+<div class="creator-container">
+    <div class="creator-card">
+        <img src="poto.jpeg" alt="Creator Profile" class="creator-img">
+        
+        <div class="creator-info">
+            <h2>คณะผู้จัดทำ</h2>
+            <p>นาย ธนา เหลืองกิจไพศาล</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>อีเมล</span>
+                <small>paopalm90@gmail.com</small>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>เบอร์โทรศัพท์</span>
+                <small>0935319374</small>
+            </div>
+            <a href="#" class="contact-item">
+                <i class="fab fa-facebook"></i>
+                <span>Facebook</span>
+                <small>Palm Palm</small>
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer class="glasso-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h2>GLASSO<span>.</span></h2>
+            <p>ดีไซน์เรียบหรู เพื่อทุกไลฟ์สไตล์</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>GLASSO | Register</title>
+    <link rel="stylesheet" href="color.css">
+</head>
+<body style="background-color: #f5f5f5;">
+
+<div class="login-card" style="max-width: 400px; margin: 80px auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+    <div class="logo" style="font-size: 32px; font-weight: 800; color: #000; margin-bottom: 10px;">GLASSO<span style="color: #666;">.</span></div>
+    <h2 style="margin: 0; font-size: 24px;">สร้างบัญชีใหม่</h2>
+    <p style="color: #666; margin-bottom: 30px; font-size: 14px;">เข้าร่วมเป็นสมาชิกเพื่อรับสิทธิพิเศษ</p>
+
+    <form id="registerForm">
+        <div class="input-group" style="margin-bottom: 20px; text-align: left;">
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 8px; text-transform: uppercase;">ชื่อ-นามสกุล</label>
+            <input type="text" id="reg-name" placeholder="John Doe" required style="width: 100%; padding: 12px; border-radius: 5px; border: 1px solid #ddd; box-sizing: border-box;">
+        </div>
+        <div class="input-group" style="margin-bottom: 20px; text-align: left;">
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 8px; text-transform: uppercase;">อีเมล</label>
+            <input type="email" id="reg-email" placeholder="example@mail.com" required style="width: 100%; padding: 12px; border-radius: 5px; border: 1px solid #ddd; box-sizing: border-box;">
+        </div>
+        <div class="input-group" style="margin-bottom: 25px; text-align: left;">
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 8px; text-transform: uppercase;">รหัสผ่าน</label>
+            <input type="password" id="reg-password" placeholder="••••••••" required style="width: 100%; padding: 12px; border-radius: 5px; border: 1px solid #ddd; box-sizing: border-box;">
+        </div>
+        
+        <button type="submit" class="auth-btn">ยืนยันการสมัคร</button>
+        
+        <div style="margin-top: 25px; text-align: center; font-size: 14px;">
+            มีบัญชีอยู่แล้ว? <a href="index.html" style="color: #000; font-weight: 700; text-decoration: none;">เข้าสู่ระบบ</a>
+        </div>
+    </form>
+</div>
+
+<script>
+document.getElementById("registerForm").onsubmit = function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("reg-name").value;
+  const email = document.getElementById("reg-email").value;
+  const password = document.getElementById("reg-password").value;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  // กันอีเมลซ้ำ
+  if (users.some(u => u.email === email)) {
+    alert("อีเมลนี้ถูกใช้แล้ว");
+    return;
+  }
+
+  users.push({
+    id: Date.now(),
+    name,
+    email,
+    password,
+    role: "user"
+  });
+
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("สมัครสมาชิกสำเร็จ");
+  window.location.href = "index.html"; //admin@glasso.com / admin1234
+};
+</script>
+</body>
+</html>

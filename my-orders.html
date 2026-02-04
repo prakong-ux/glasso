@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>คำสั่งซื้อของฉัน | GLASSO</title>
+  <link rel="stylesheet" href="color.css">
+</head>
+<body>
+  <div class="profile-box">
+  <div class="profile-left">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="profile-avatar">
+    <div>
+      <div class="profile-name" id="profileName">-</div>
+      <div class="profile-email" id="profileEmail">-</div>
+    </div>
+  </div>
+  <div class="profile-right">
+    <a href="index.html" onclick="logout()" class="btn-logout-animate">ออกจากระบบ</a>
+  </div>
+</div>
+
+<nav>
+  <div class="logo" style="font-weight:800;font-size:22px;">GLASSO.</div>
+  <div class="nav-right">
+    <a href="shop.html" class="btn-logout-animate">← กลับร้าน</a>
+  </div>
+</nav>
+<div class="admin-container">
+  <h1>คำสั่งซื้อของฉัน</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>วันที่</th>
+        <th>ยอดรวม</th>
+        <th>สถานะ</th>
+        <th>รายละเอียด</th>
+      </tr>
+    </thead>
+    <tbody id="myOrderList"></tbody>
+  </table>
+</div>
+<style>
+.status-wait { color: orange; font-weight: bold; }
+.status-success { color: green; font-weight: bold; }
+.status-danger { color: red; font-weight: bold; }
+</style>
+ <script src="jr.js"></script>
+</body>
+</html>

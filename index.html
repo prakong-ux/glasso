@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLASSO | Login</title>
+    <link rel="stylesheet" href="color.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="background-color: #f5f5f5;">
+
+<div class="login-card" style="max-width: 400px; margin: 100px auto; text-align: center; padding: 40px; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+    <div class="logo" style="font-size: 32px; font-weight: 800; color: #000; margin-bottom: 10px;">GLASSO<span>.</span></div>
+    <h2 style="margin: 0; font-size: 24px;">ยินดีต้อนรับ</h2>
+    <p style="color: #666; margin-bottom: 30px; font-size: 14px;">เลือกซื้อแก้วน้ำคุณภาพสำหรับไลฟ์สไตล์คุณ</p>
+
+    <form id="loginForm">
+        <div class="input-group" style="margin-bottom: 20px; text-align: left;">
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 8px; text-transform: uppercase;">อีเมลผู้ใช้งาน</label>
+            <input type="email" id="login-email" placeholder="user@email.com" required style="width: 100%; padding: 12px; border-radius: 5px; border: 1px solid #ddd; box-sizing: border-box;">
+        </div>
+        <div class="input-group" style="margin-bottom: 25px; text-align: left;">
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 8px; text-transform: uppercase;">รหัสผ่าน</label>
+            <input type="password" id="login-password" placeholder="••••••••" required style="width: 100%; padding: 12px; border-radius: 5px; border: 1px solid #ddd; box-sizing: border-box;">
+        </div>
+        
+        <button type="submit" class="auth-btn">เข้าสู่ระบบ</button>
+        
+        <div style="margin: 20px 0; display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <hr style="flex: 1; border: 0; border-top: 1px solid #eee;">
+            <span style="font-size: 12px; color: #aaa;">OR</span>
+            <hr style="flex: 1; border: 0; border-top: 1px solid #eee;">
+        </div>
+
+        <a href="register.html" class="auth-btn-outline">สร้างบัญชีใหม่</a>
+    </form>
+</div>
+
+<script>
+// ตั้งค่า Admin เริ่มต้น (ถ้ายังไม่มีในระบบ)
+if (!localStorage.getItem("users")) {
+    const defaultAdmin = [{ email: "admin@glasso.com", password: "admin1234", role: "admin" }];
+    localStorage.setItem("users", JSON.stringify(defaultAdmin));
+}
+
+document.getElementById("loginForm").onsubmit = function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("login-email").value;
+    const password = document.getElementById("login-password").value;
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // ค้นหาผู้ใช้งาน
+    const found = users.find(u => u.email === email && u.password === password);
+
+    if (found) {
+        localStorage.setItem("currentUser", JSON.stringify(found));
+        // เช็ค Role เพื่อส่งหน้าให้ถูก
+        window.location.href = (found.role === "admin") ? "admin.html" : "shop.html";
+    } else {
+        alert("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+    }
+};
+localStorage.setItem("currentUser", JSON.stringify(userData));
+</script>
+
+</body>
+</html>

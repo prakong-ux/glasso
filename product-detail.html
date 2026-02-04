@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="color.css">
+</head>
+<body>
+<nav>
+    <a href="shop.html" class="btn-logout-animate"><i class="fas fa-sign-out-alt"></i>← กลับหน้าร้าน</a>
+    <span class="logo">รายละเอียดสินค้า</span>
+<div class="nav-right">
+    <a href="javascript:void(0)" onclick="toggleCart()" class="cart-trigger">
+        <i class="fas fa-shopping-cart"></i> ตะกร้า (<span id="cart-count">0</span>)
+    </a>
+</div>
+<div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h2 style="font-size: 1.2rem; margin:0;">ตะกร้าสินค้าของคุณ</h2>
+        <button onclick="toggleCart()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+    </div>
+    <div id="cart-body" class="cart-body">
+        </div>
+    <div class="cart-footer">
+        <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:700;">
+            <span>ยอดรวมทั้งสิ้น:</span>
+            <span id="cart-total" style="color:var(--accent);">฿0</span>
+        </div>
+        <a href="pay.html" class="btn-checkout">ชำระเงินตอนนี้</a>
+    </div>
+</div>
+</nav>
+
+<div class="product-detail-container" style="max-width: 900px; margin: 40px auto; display: flex; gap: 30px; background: white; padding: 20px; border-radius: 15px;">
+    <img id="detail-img" src="" style="width: 400px; border-radius: 10px;">
+    <div>
+        <h1 id="detail-name">ชื่อสินค้า</h1>
+        <h2 id="detail-price" style="color: var(--secondary);">฿0</h2>
+        <p id="detail-desc" style="margin: 20px 0; color: #666;">รายละเอียด...</p>
+<div style="display: flex; gap: 10px;">
+    <input type="number" id="detail-qty" value="1" min="1" style="width: 50px; padding: 10px;">
+    <button class="buy-btn" onclick="addToCartFromDetail()" style="background:black; color:white; padding: 8px 20px;">
+        เพิ่มลงตะกร้า
+    </button>
+</div>
+        </div>
+    </div>
+</div>
+
+<script src="jr.js"></script>
+<script>
+    // 1. ดึงข้อมูลสินค้าที่ถูกเลือกมาจากหน้า Shop
+    const product = JSON.parse(localStorage.getItem('selectedProduct'));
+
+    if (product) {
+        // แสดงข้อมูลสินค้าในหน้าเพจ
+        document.getElementById('detail-name').innerText = product.name;
+        document.getElementById('detail-price').innerText = '฿' + product.price.toLocaleString();
+        document.getElementById('detail-desc').innerText = product.desc || "ไม่มีรายละเอียดสินค้า";
+        document.getElementById('detail-img').src = product.img;
+    } else {
+        // ถ้าไม่มีข้อมูล ให้กลับไปหน้า shop
+        window.location.href = 'shop.html';
+    }
+
+    // 2. ฟังก์ชันเพิ่มสินค้าลงตะกร้า (ทำงานเมื่อกดปุ่ม)
+    function addToCartFromDetail() {
+        if (!product) return;
+
+        // ดึงจำนวนที่ผู้ใช้กรอก
+        const qtyInput = document.getElementById('detail-qty');
+        const qty = parseInt(qtyInput.value) || 1;
+
+        // ดึงข้อมูลตะกร้าปัจจุบัน
+        let cart = JSON.parse(localStorage.getItem('glassoCart')) || [];
+
+        // ตรวจสอบว่ามีสินค้านี้ในตะกร้าหรือยัง
+        let existing = cart.find(item => item.name === product.name);
+
+        if (existing) {
+            existing.qty += qty; // ถ้ามีแล้ว ให้บวกจำนวนเพิ่ม
+        } else {
+            // ถ้ายังไม่มี ให้เพิ่มเข้าไปใหม่
+            cart.push({
+                name: product.name,
+                price: product.price,
+                img: product.img,
+                qty: qty
+            });
+        }
+
+        // บันทึกลง localStorage
+        localStorage.setItem('glassoCart', JSON.stringify(cart));
+        
+        // อัปเดตตัวเลขบนไอคอนตะกร้า (ถ้ามีฟังก์ชันนี้ใน jr.js)
+        if (typeof updateCartCount === "function") updateCartCount();
+        if (typeof renderCart === "function") renderCart();
+
+        alert(`เพิ่ม ${product.name} จำนวน ${qty} ชิ้น ลงตะกร้าเรียบร้อยแล้ว!`);
+    }
+</script>
+</body>
+</html>
